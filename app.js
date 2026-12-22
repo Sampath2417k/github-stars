@@ -502,6 +502,13 @@
 
     initLayout();
 
+    var organizerBtn = document.getElementById('organizerBtn');
+    if (organizerBtn) {
+        organizerBtn.addEventListener('click', function() {
+            if (window.showOrganizer) window.showOrganizer();
+        });
+    }
+
     if (document.body.dataset.page === 'category') {
         initCategory();
     } else {
