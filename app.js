@@ -1,0 +1,346 @@
+/* STARS.DIRECTORY — renders categories and tools from window.STARS_DATA (data.js) */
+(function () {
+    'use strict';
+
+    var data = window.STARS_DATA;
+    if (!data || !Array.isArray(data.categories)) return;
+
+    var TINT_CLASS = {
+        coral: 'tint-coral',
+        sage: 'tint-sage',
+        lilac: 'tint-lilac',
+        amber: 'tint-amber'
+    };
+
+    var LANG_COLORS = {
+        'Python': '#3572A5',
+        'TypeScript': '#3178c6',
+        'JavaScript': '#f1e05a',
+        'C#': '#178600',
+        'C++': '#f34b7d',
+        'Kotlin': '#A97BFF',
+        'Java': '#b07219',
+        'Shell': '#89e051',
+        'Go': '#00ADD8',
+        'Rust': '#dea584',
+        'HTML': '#e34c26',
+        'CSS': '#563d7c',
+        'Dart': '#00B4AB',
+        'Swift': '#F05138',
+        'Ruby': '#701516',
+        'PHP': '#4F5D95',
+        'Lua': '#000080',
+        'C': '#555555',
+        'Astro': '#ff5a03',
+        'Jupyter Notebook': '#DA5B0B',
+        'Vue': '#41b883',
+        'Svelte': '#ff3e00',
+        'SCSS': '#c6538c',
+        'PowerShell': '#012456',
+        'Batchfile': '#C1F12E',
+        'Makefile': '#427819',
+        'Dockerfile': '#384d54',
+        'Nix': '#7e7eff',
+        'Zig': '#ec915c',
+        'Objective-C': '#438eff',
+        'Assembly': '#6E4C13'
+    };
+
+    function tintClass(tint) {
+        return TINT_CLASS[tint] || 'tint-coral';
+    }
+
+    function langColor(language) {
+        return LANG_COLORS[language] || '#9a9b8f';
+    }
+
+    function fmtStars(n) {
+        n = Number(n) || 0;
+        if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'm';
+        if (n >= 10000) return Math.round(n / 1000) + 'k';
+        if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+        return String(n);
+    }
+
+    function make(tag, className, text) {
+        var el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined && text !== null) el.textContent = text;
+        return el;
+    }
+
+    function faIcon(faClass, extraClass) {
+        var i = make('i', (faClass || '') + (extraClass ? ' ' + extraClass : ''));
+        i.setAttribute('aria-hidden', 'true');
+        return i;
+    }
+
+    function toolCard(repo, category, showCategory) {
+        var a = make('a', 'tool-card ' + tintClass(category.tint));
+        a.href = repo.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+
+        if (showCategory) {
+            a.appendChild(make('span', 'tool-cat', category.name));
+        }
+
+        var head = make('div', 'tool-head');
+        head.appendChild(make('h3', '', repo.name));
+
+        var stars = make('span', 'tool-stars');
+        stars.title = repo.stars + ' GitHub stars';
+        stars.appendChild(faIcon('fa-solid fa-star'));
+        stars.appendChild(document.createTextNode(' ' + fmtStars(repo.stars)));
+        head.appendChild(stars);
+        a.appendChild(head);
+
+        if (repo.description) {
+            a.appendChild(make('p', 'tool-desc', repo.description));
+        }
+
+        var foot = make('div', 'tool-foot');
+        if (repo.language) {
+            var lang = make('span', 'tool-lang');
+            var dot = make('span', 'lang-dot');
+            dot.style.background = langColor(repo.language);
+            lang.appendChild(dot);
+            lang.appendChild(document.createTextNode(repo.language));
+            foot.appendChild(lang);
+        } else {
+            foot.appendChild(make('span', 'tool-lang'));
+        }
+        var open = make('span', 'tool-open');
+        open.appendChild(faIcon('fa-solid fa-arrow-up-right-from-square'));
+        foot.appendChild(open);
+        a.appendChild(foot);
+
+        return a;
+    }
+
+    function categoryCard(category) {
+        var a = make('a', 'category-card ' + tintClass(category.tint));
+        a.href = 'category.html?cat=' + encodeURIComponent(category.slug);
+
+        var media = make('div', 'category-media');
+        media.appendChild(faIcon(category.icon, 'category-icon'));
+        a.appendChild(media);
+
+        var info = make('div', 'category-info');
+        var head = make('div', 'category-head');
+        head.appendChild(make('h2', '', category.name));
+        head.appendChild(make('span', 'category-count', category.count + ' tools'));
+        info.appendChild(head);
+
+        if (category.tagline) {
+            info.appendChild(make('p', 'category-tagline', category.tagline));
+        }
+
+        var cta = make('span', 'category-cta');
+        cta.appendChild(document.createTextNode('Browse tools '));
+        cta.appendChild(faIcon('fa-solid fa-arrow-right'));
+        info.appendChild(cta);
+
+        a.appendChild(info);
+        return a;
+    }
+
+    function bindShortcut(input) {
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== '/') return;
+            var tag = document.activeElement && document.activeElement.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            e.preventDefault();
+            input.focus();
+        });
+    }
+
+    function fillTotals() {
+        document.querySelectorAll('[data-total-tools]').forEach(function (el) {
+            el.textContent = String(data.totalUnique);
+        });
+        document.querySelectorAll('[data-total-categories]').forEach(function (el) {
+            el.textContent = String(data.categories.length);
+        });
+    }
+
+    /* ---------- Home ---------- */
+
+    function initHome() {
+        fillTotals();
+
+        var grid = document.getElementById('categoryGrid');
+        if (!grid) return;
+        data.categories.forEach(function (category) {
+            grid.appendChild(categoryCard(category));
+        });
+
+        // Flatten once for global search, keeping the first category a tool appears in.
+        var allTools = [];
+        var seen = {};
+        data.categories.forEach(function (category) {
+            category.repos.forEach(function (repo) {
+                if (seen[repo.url]) return;
+                seen[repo.url] = true;
+                allTools.push({ repo: repo, category: category });
+            });
+        });
+
+        var input = document.getElementById('searchInput');
+        var categorySection = document.getElementById('categoriesSection');
+        var searchSection = document.getElementById('searchSection');
+        var searchGrid = document.getElementById('searchGrid');
+        var countEl = document.getElementById('resultsCount');
+        var emptyEl = document.getElementById('emptyState');
+        var emptyTerm = document.getElementById('emptyTerm');
+        if (!input || !categorySection || !searchSection || !searchGrid) return;
+
+        input.placeholder = 'Search all ' + allTools.length + ' tools...';
+
+        function run() {
+            var query = input.value.trim().toLowerCase();
+            if (!query) {
+                categorySection.hidden = false;
+                searchSection.hidden = true;
+                searchGrid.replaceChildren();
+                countEl.textContent = '';
+                emptyEl.hidden = true;
+                return;
+            }
+
+            var terms = query.split(/\s+/);
+            var matches = allTools.filter(function (item) {
+                var haystack = (
+                    item.repo.name + ' ' +
+                    item.repo.description + ' ' +
+                    item.repo.language + ' ' +
+                    item.category.name
+                ).toLowerCase();
+                return terms.every(function (term) {
+                    return haystack.indexOf(term) !== -1;
+                });
+            });
+
+            categorySection.hidden = true;
+            searchSection.hidden = false;
+            searchGrid.replaceChildren();
+            matches.forEach(function (item) {
+                searchGrid.appendChild(toolCard(item.repo, item.category, true));
+            });
+
+            countEl.textContent = matches.length
+                ? matches.length + (matches.length === 1 ? ' tool found' : ' tools found')
+                : '';
+            emptyEl.hidden = matches.length > 0;
+            if (!matches.length) emptyTerm.textContent = input.value.trim();
+        }
+
+        input.addEventListener('input', run);
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                input.value = '';
+                run();
+            }
+        });
+        bindShortcut(input);
+    }
+
+    /* ---------- Category page ---------- */
+
+    function initCategory() {
+        var params = new URLSearchParams(window.location.search);
+        var slug = params.get('cat');
+        var category = data.categories.find(function (c) {
+            return c.slug === slug;
+        });
+
+        var content = document.getElementById('categoryContent');
+        var notFound = document.getElementById('notFound');
+        if (!category) {
+            if (content) content.hidden = true;
+            if (notFound) notFound.hidden = false;
+            document.title = 'Category not found — STARS.DIRECTORY';
+            return;
+        }
+
+        document.title = category.name + ' — STARS.DIRECTORY';
+
+        var badge = document.getElementById('categoryBadge');
+        if (badge) {
+            badge.classList.add(tintClass(category.tint));
+            badge.replaceChildren(faIcon(category.icon));
+        }
+
+        var title = document.getElementById('categoryTitle');
+        if (title) {
+            var words = category.name.trim().split(/\s+/);
+            var last = words.pop();
+            if (words.length) {
+                title.appendChild(document.createTextNode(words.join(' ') + ' '));
+            }
+            title.appendChild(make('span', 'accent-text', last));
+        }
+
+        var tagline = document.getElementById('categoryTagline');
+        if (tagline) tagline.textContent = category.tagline;
+
+        var footer = document.getElementById('footerText');
+        if (footer) footer.textContent = 'STARS DIRECTORY // ' + category.name.toUpperCase();
+
+        var input = document.getElementById('searchInput');
+        var grid = document.getElementById('toolGrid');
+        var countEl = document.getElementById('resultsCount');
+        var emptyEl = document.getElementById('emptyState');
+        var emptyTerm = document.getElementById('emptyTerm');
+        if (!input || !grid) return;
+
+        input.placeholder = 'Search ' + category.name + '...';
+
+        function run() {
+            var query = input.value.trim().toLowerCase();
+            var terms = query ? query.split(/\s+/) : [];
+            var matches = category.repos.filter(function (repo) {
+                if (!terms.length) return true;
+                var haystack = (
+                    repo.name + ' ' +
+                    repo.description + ' ' +
+                    repo.language
+                ).toLowerCase();
+                return terms.every(function (term) {
+                    return haystack.indexOf(term) !== -1;
+                });
+            });
+
+            grid.replaceChildren();
+            matches.forEach(function (repo) {
+                grid.appendChild(toolCard(repo, category, false));
+            });
+
+            if (countEl) {
+                countEl.textContent = query
+                    ? matches.length + ' of ' + category.count + ' tools'
+                    : category.count + (category.count === 1 ? ' tool' : ' tools');
+            }
+            if (emptyEl) {
+                emptyEl.hidden = matches.length > 0;
+                if (!matches.length && emptyTerm) emptyTerm.textContent = input.value.trim();
+            }
+        }
+
+        input.addEventListener('input', run);
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                input.value = '';
+                run();
+            }
+        });
+        bindShortcut(input);
+        run();
+    }
+
+    if (document.body.dataset.page === 'category') {
+        initCategory();
+    } else {
+        initHome();
+    }
+})();

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category — STARS.DIRECTORY</title>
+    <meta name="description" content="Browse open-source tools in this category from my GitHub stars.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="category">
+    <header class="topbar">
+        <div class="nav-inner">
+            <a class="wordmark" href="index.html">
+                <span class="record-mark"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+                STARS.DIRECTORY
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Directory</a>
+                <a class="nav-link" href="https://github.com/Sampath2417k?tab=stars" target="_blank" rel="noopener noreferrer">
+                    GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section id="notFound" class="empty-state not-found" hidden>
+            <i class="fa-solid fa-compass" aria-hidden="true"></i>
+            <p><strong>Category not found.</strong> Pick a category from the directory instead.</p>
+            <a class="back-link" href="index.html">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to all categories
+            </a>
+        </section>
+
+        <div id="categoryContent">
+            <header class="category-hero">
+                <a class="back-link" href="index.html">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All categories
+                </a>
+                <div class="category-hero-row">
+                    <div class="category-badge" id="categoryBadge" aria-hidden="true"></div>
+                    <div class="category-title-block">
+                        <h1 class="hero-title category-title" id="categoryTitle"></h1>
+                        <p class="hero-subtitle" id="categoryTagline"></p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="search-wrap category-search">
+                <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                <input
+                    type="search"
+                    id="searchInput"
+                    class="search-bar"
+                    placeholder="Search this category..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="Search this category"
+                >
+            </div>
+
+            <p class="results-count" id="resultsCount" aria-live="polite"></p>
+            <div class="tool-grid" id="toolGrid"></div>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <p>No tools match &ldquo;<span id="emptyTerm"></span>&rdquo; in this category.</p>
+            </div>
+        </div>
+
+        <noscript>
+            <div class="empty-state">
+                <p><strong>JavaScript is required</strong> to load this category.</p>
+            </div>
+        </noscript>
+    </main>
+
+    <footer class="footer">
+        <p id="footerText">STARS DIRECTORY</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

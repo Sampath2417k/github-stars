@@ -4,600 +4,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>STARS.DIRECTORY // Sidefind Aesthetic</title>
+    <meta name="description" content="A curated directory of open-source projects from my GitHub stars, grouped into seven categories.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: "DM Sans", Arial, sans-serif;
-            background: #faf9f5;
-            color: #22231f;
-            line-height: 1.5;
-        }
-        
-        .topbar {
-            background: #faf9f5;
-            border-bottom: 1px solid #d5d5c9;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        .nav-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        
-        .wordmark {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
-            font-weight: 800;
-            font-size: 1.1rem;
-            text-decoration: none;
-            color: #22231f;
-        }
-        
-        .record-mark {
-            width: 32px;
-            height: 32px;
-            background: #22231f;
-            color: #faf9f5;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-        }
-        
-        nav {
-            display: flex;
-            gap: 1.5rem;
-        }
-        
-        .nav-link {
-            text-decoration: none;
-            color: #585b51;
-            font-weight: 700;
-            font-size: 0.9rem;
-            transition: color 0.2s;
-        }
-        
-        .nav-link.current {
-            color: #22231f;
-        }
-        
-        .nav-link:hover {
-            color: #b94426;
-        }
-        
-        .hero-section {
-            padding: 5rem 0 3rem;
-            text-align: left;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .hero-title {
-            font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            font-weight: 800;
-            line-height: 1;
-            letter-spacing: -0.05em;
-            margin-bottom: 1.5rem;
-        }
-        
-        .accent-text {
-            font-style: italic;
-            color: #b94426;
-        }
-        
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: #585b51;
-            max-width: 600px;
-            margin-bottom: 2.5rem;
-        }
-        
-        .filter-bar {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-        
-        .pill {
-            padding: 0.5rem 1.25rem;
-            border-radius: 99px;
-            border: 1px solid #d5d5c9;
-            background: transparent;
-            font-family: "DM Sans", sans-serif;
-            font-weight: 700;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        
-        .pill.active {
-            background: #22231f;
-            color: #faf9f5;
-            border-color: #22231f;
-        }
-        
-        .pill:hover:not(.active) {
-            background: #e9e8e0;
-        }
-        
-        .directory-grid {
-            padding-bottom: 5rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1rem;
-            padding: 0 1.5rem;
-        }
-        
-        .app-card {
-            background: #fff;
-            border: 1px solid #d5d5c9;
-            border-radius: 14px;
-            padding: 0.5rem;
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            color: inherit;
-            transition: transform 0.2s, box-shadow 0.2s;
-            cursor: pointer;
-        }
-        
-        .app-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-        }
-        
-        .card-sleeve {
-            background: var(--tint, #d5d5c9);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            overflow: hidden;
-        }
-        
-        .coral { --tint: #e5aea6; }
-        .sage { --tint: #bed7a8; }
-        .lilac { --tint: #ccc1f1; }
-        .amber { --tint: #edbe77; }
-        
-        .card-media {
-            position: relative;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 180px;
-        }
-        
-        .artwork {
-            width: 100px;
-            height: 100px;
-            background: rgba(0,0,0,0.05);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-        }
-        
-        .card-category {
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            background: rgba(255,255,255,0.8);
-            padding: 0.25rem 0.6rem;
-            border-radius: 6px;
-            backdrop-filter: blur(4px);
-        }
-        
-        .card-info {
-            background: #faf9f5;
-            padding: 1.25rem;
-            margin: 0.5rem;
-            border-radius: 8px;
-            flex: 1;
-        }
-        
-        .card-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 0.5rem;
-            gap: 0.5rem;
-        }
-        
-        .card-info h3 {
-            font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
-            font-size: 1.15rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-        
-        .card-info h3 a {
-            color: #22231f;
-            text-decoration: none;
-        }
-        
-        .price {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #585b51;
-        }
-        
-        .repo-stars {
-            color: #b94426;
-            margin-top: 2px;
-        }
-        
-        .app-desc {
-            font-size: 0.85rem;
-            color: #585b51;
-            line-height: 1.4;
-            margin-bottom: 1.25rem;
-        }
-        
-        .footer {
-            padding: 4rem 0;
-            border-top: 1px solid #d5d5c9;
-            text-align: center;
-            color: #585b51;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-        }
-        
-        /* Hidden for now - would be implemented with JavaScript */
-        .search-container {
-            max-width: 1200px;
-            margin: 2rem auto 0;
-            padding: 0 1.5rem;
-            position: relative;
-        }
-        
-        .search-bar {
-            width: 100%;
-            padding: 1rem 1.5rem;
-            border: 2px solid #b94426;
-            border-radius: 12px;
-            font-size: 1.1rem;
-            font-family: "DM Sans", sans-serif;
-            background: #fff;
-            transition: all 0.3s;
-        }
-        
-        .search-bar:focus {
-            outline: none;
-            box-shadow: 0 0 20px rgba(185, 68, 38, 0.2);
-        }
-        
-        .search-results {
-            display: none; /* Hidden by default */
-            margin-top: 2rem;
-        }
-        
-        .results-header {
-            margin-bottom: 2rem;
-            padding: 0 1.5rem;
-        }
-        
-        .results-count {
-            font-size: 0.9rem;
-            color: #585b51;
-            font-weight: 700;
-        }
-        
-        .search-highlight {
-            background: rgba(185, 68, 38, 0.2);
-            padding: 0 0.25rem;
-            border-radius: 3px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="topbar">
+<body data-page="home">
+    <header class="topbar">
         <div class="nav-inner">
-            <a class="wordmark" href="#">
-                <span class="record-mark"><i class="fa-solid fa-star"></i></span>
+            <a class="wordmark" href="index.html">
+                <span class="record-mark"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
                 STARS.DIRECTORY
             </a>
-            <nav aria-label="Main navigation">
-                <a class="nav-link current" href="#">Directory</a>
-                <a class="nav-link" href="#">Categories</a>
+            <nav class="nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Directory</a>
+                <a class="nav-link" href="https://github.com/Sampath2417k?tab=stars" target="_blank" rel="noopener noreferrer">
+                    GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
             </nav>
         </div>
-    </div>
+    </header>
 
     <main>
-        <header class="hero-section">
+        <header class="hero-section wrap">
             <h1 class="hero-title">Browse your <span class="accent-text">tools.</span></h1>
-            <p class="hero-subtitle">A curated directory of 500+ open-source projects across 8 distinct categories.</p>
-            
-            <div class="filter-bar">
-                <button class="pill active">All</button>
-                <button class="pill">Android</button>
-                <button class="pill">Windows</button>
-                <button class="pill">AI</button>
-                <button class="pill">DevOps</button>
+            <p class="hero-subtitle">
+                A curated directory of <strong data-total-tools>117</strong> open-source projects across
+                <strong data-total-categories>7</strong> categories &mdash; straight from my GitHub stars.
+            </p>
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                <input
+                    type="search"
+                    id="searchInput"
+                    class="search-bar"
+                    placeholder="Search all tools..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="Search all tools"
+                >
             </div>
         </header>
-        
-        <div class="search-container">
-            <input type="text" class="search-bar" placeholder="Search repositories..." id="searchInput" onkeyup="searchRepositories()">
-            <div class="search-results" id="searchResults">
-                <div class="results-header">
-                    <span class="results-count" id="resultsCount">0 results found</span>
-                </div>
-                <div class="grid" id="searchResultsGrid">
-                    <!-- Search results will appear here -->
-                </div>
+
+        <section class="directory-section wrap" id="categoriesSection">
+            <div class="section-head">
+                <h2 class="section-title">Categories</h2>
+                <span class="section-note">Pick a category to browse its tools</span>
             </div>
-        </div>
+            <div class="category-grid" id="categoryGrid"></div>
+        </section>
 
-        <section class="directory-grid">
-            <div class="grid">
-                
-                <!-- Android Tools -->
-                <article class="app-card coral">
-                    <div class="card-sleeve">
-                        <div class="card-media">
-                            <div class="artwork coral">
-                                <i class="fa-brands fa-android big-icon"></i>
-                            </div>
-                            <span class="card-category">
-                                <i class="fa-solid fa-mobile-screen"></i> Mobile System
-                            </span>
-                        </div>
-                        <div class="card-info">
-                            <div class="card-header-row">
-                                <h3><a href="#">Android Tools</a></h3>
-                                <div class="price">
-                                    <span>25 Repos</span>
-                                    <span class="repo-stars"><i class="fa-solid fa-star"></i> 50k+</span>
-                                </div>
-                            </div>
-                            <p class="app-desc">Power utilities for deep system access and automated debugging.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Windows Customization -->
-                <article class="app-card sage">
-                    <div class="card-sleeve">
-                        <div class="card-media">
-                            <div class="artwork sage">
-                                <i class="fa-brands fa-windows big-icon"></i>
-                            </div>
-                            <span class="card-category">
-                                <i class="fa-solid fa-desktop"></i> Desktop Custom
-                            </span>
-                        </div>
-                        <div class="card-info">
-                            <div class="card-header-row">
-                                <h3><a href="#">Windows Custom</a></h3>
-                                <div class="price">
-                                    <span>25 Repos</span>
-                                    <span class="repo-stars"><i class="fa-solid fa-star"></i> 30k+</span>
-                                </div>
-                            </div>
-                            <p class="app-desc">Tiling managers and shell scripts to make Windows actually usable.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- AI Tools -->
-                <article class="app-card lilac">
-                    <div class="card-sleeve">
-                        <div class="card-media">
-                            <div class="artwork lilac">
-                                <i class="fa-solid fa-microchip big-icon"></i>
-                            </div>
-                            <span class="card-category">
-                                <i class="fa-solid fa-brain"></i> Intelligence
-                            </span>
-                        </div>
-                        <div class="card-info">
-                            <div class="card-header-row">
-                                <h3><a href="#">AI Frameworks</a></h3>
-                                <div class="price">
-                                    <span>25 Repos</span>
-                                    <span class="repo-stars"><i class="fa-solid fa-star"></i> 80k+</span>
-                                </div>
-                            </div>
-                            <p class="app-desc">Local inference and vector databases for autonomous builds.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Agent Skills -->
-                <article class="app-card amber">
-                    <div class="card-sleeve">
-                        <div class="card-media">
-                            <div class="artwork amber">
-                                <i class="fa-solid fa-bolt big-icon"></i>
-                            </div>
-                            <span class="card-category">
-                                <i class="fa-solid fa-robot"></i> Agentic
-                            </span>
-                        </div>
-                        <div class="card-info">
-                            <div class="card-header-row">
-                                <h3><a href="#">Agent Skills</a></h3>
-                                <div class="price">
-                                    <span>24 Repos</span>
-                                    <span class="repo-stars"><i class="fa-solid fa-star"></i> 15k+</span>
-                                </div>
-                            </div>
-                            <p class="app-desc">Toolsets and logic chains for high-autonomy agent systems.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Learning Resources -->
-                <article class="app-card coral">
-                    <div class="card-sleeve">
-                        <div class="card-media">
-                            <div class="artwork coral">
-                                <i class="fa-solid fa-graduation-cap big-icon"></i>
-                            </div>
-                            <span class="card-category">
-                                <i class="fa-solid fa-book"></i> Education
-                            </span>
-                        </div>
-                        <div class="card-info">
-                            <div class="card-header-row">
-                                <h3><a href="#">Deep Knowledge</a></h3>
-                                <div class="price">
-                                    <span>15 Repos</span>
-                                    <span class="repo-stars"><i class="fa-solid fa-star"></i> 45k+</span>
-                                </div>
-                            </div>
-                            <p class="app-desc">Foundational engineering roadmaps and systems bibles.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Android Root -->
-                <article class="app-card sage">
-                    <div class="card-sleeve">
-                        <div class="card-media">
-                            <div class="artwork sage">
-                                <i class="fa-solid fa-shield-halved big-icon"></i>
-                            </div>
-                            <span class="card-category">
-                                <i class="fa-solid fa-terminal"></i> Root Utilities
-                            </span>
-                        </div>
-                        <div class="card-info">
-                            <div class="card-header-row">
-                                <h3><a href="#">Root & Kernel</a></h3>
-                                <div class="price">
-                                    <span>25 Repos</span>
-                                    <span class="repo-stars"><i class="fa-solid fa-star"></i> 20k+</span>
-                                </div>
-                            </div>
-                            <p class="app-desc">Low-level modifications and kernel-level control utilities.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Magisk Modules -->
-                <article class="app-card lilac">
-                    <div class="card-sleeve">
-                        <div class="card-media">
-                            <div class="artwork lilac">
-                                <i class="fa-solid fa-cubes-stacked big-icon"></i>
-                            </div>
-                            <span class="card-category">
-                                <i class="fa-solid fa-puzzle-piece"></i> Modules
-                            </span>
-                        </div>
-                        <div class="card-info">
-                            <div class="card-header-row">
-                                <h3><a href="#">Magisk Modules</a></h3>
-                                <div class="price">
-                                    <span>25 Repos</span>
-                                    <span class="repo-stars"><i class="fa-solid fa-star"></i> 12k+</span>
-                                </div>
-                            </div>
-                            <p class="app-desc">Systemless system tweaks and audio-visual enhancements.</p>
-                        </div>
-                    </div>
-                </article>
-
+        <section class="directory-section wrap" id="searchSection" hidden>
+            <p class="results-count" id="resultsCount" aria-live="polite"></p>
+            <div class="tool-grid" id="searchGrid"></div>
+            <div class="empty-state" id="emptyState" hidden>
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <p>No tools match &ldquo;<span id="emptyTerm"></span>&rdquo;.</p>
             </div>
         </section>
+
+        <noscript>
+            <div class="wrap">
+                <div class="empty-state">
+                    <p><strong>JavaScript is required</strong> to load the directory.</p>
+                </div>
+            </div>
+        </noscript>
     </main>
 
     <footer class="footer">
-        <p>STARS DIRECTORY // 500+ REPOS // 8 CATEGORIES</p>
+        <p>STARS DIRECTORY // <span data-total-tools>117</span> TOOLS // <span data-total-categories>7</span> CATEGORIES</p>
     </footer>
 
-    <script>
-        // Simple search functionality
-        const searchInput = document.getElementById('searchInput');
-        const searchResults = document.getElementById('searchResults');
-        const resultsCount = document.getElementById('resultsCount');
-        const resultsGrid = document.getElementById('searchResultsGrid');
-        const allCards = document.querySelectorAll('.app-card');
-        let originalCards = Array.from(allCards);
-        
-        function searchRepositories() {
-            const searchTerm = searchInput.value.toLowerCase();
-            
-            if (searchTerm.length === 0) {
-                // Show all cards
-                allCards.forEach(card => card.style.display = 'flex');
-                searchResults.style.display = 'none';
-                return;
-            }
-            
-            // Filter cards based on search term
-            const filteredCards = originalCards.filter(card => {
-                const title = card.querySelector('h3 a').textContent.toLowerCase();
-                const desc = card.querySelector('.app-desc').textContent.toLowerCase();
-                const category = card.querySelector('.card-category').textContent.toLowerCase();
-                
-                return title.includes(searchTerm) || desc.includes(searchTerm) || category.includes(searchTerm);
-            });
-            
-            // Hide all cards
-            allCards.forEach(card => card.style.display = 'none');
-            
-            // Show filtered cards in search results
-            resultsGrid.innerHTML = '';
-            filteredCards.forEach(card => {
-                resultsGrid.appendChild(card.cloneNode(true));
-            });
-            
-            // Update count and show results
-            resultsCount.textContent = `${filteredCards.length} results found`;
-            searchResults.style.display = filteredCards.length > 0 ? 'block' : 'none';
-        }
-        
-        // Close search results when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
-                searchResults.style.display = 'none';
-            }
-        });
-    </script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
