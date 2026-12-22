@@ -135,20 +135,20 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 1rem;
   color: var(--ink);
   font-family: var(--sans);
 }
 #organizerModal[hidden] { display: none; }
 
-/* grid of 3×3 slots */
+/* grid of 3×3 slots – auto‑fit so empty slots shrink away */
 .organizer-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 0.5rem;
   width: min(90vw, 960px);
   background: var(--tint-wash, #f6f5ef);
-  padding: 1rem;
+  padding: 0.5rem;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(34,35,31,0.15);
 }
@@ -157,12 +157,13 @@
 .organizer-card {
   background: var(--tint, var(--accent-soft));
   border: 2px solid var(--tint-ink, var(--line));
-  border-radius: 10px;
-  padding: 0.8rem;
+  border-radius: 8px;
+  padding: 0.5rem 0.4rem;
   text-align: center;
   cursor: grab;
   user-select: none;
   transition: transform 0.15s, opacity 0.2s;
+  font-size: 0.75rem;
 }
 .organizer-card:active { transform: scale(0.96); }
 .organizer-card.central {
@@ -171,6 +172,8 @@
   background: var(--tint, var(--accent-soft));
   border-color: var(--tint-ink, var(--ink));
   transform: scale(1.05);
+  font-size: 0.85rem;
+  padding: 0.6rem 0.5rem;
 }
 
 /* folder placeholders – the eight surrounding slots */
@@ -178,13 +181,13 @@
   background: var(--tint-wash, #f6f5ef);
   border: 2px solid var(--tint-ink, var(--line));
   border-radius: 10px;
-  min-height: 80px;
+  min-height: 60px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   color: var(--tint-ink, var(--ink));
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   cursor: pointer;
   transition: background 0.2s;
 }
@@ -276,10 +279,10 @@
       ];
       folderCategories.forEach(slug => {
         // look up tint from the existing PALETTE (fallback if not found)
-        const cat = /*STARS_DATA*/ { categories: [] }.categories.find(c => c.slug === slug);
-        const tint = cat && PALETTE?.[cat.slug]?.tint || '#cfe6cf'; // fallback mint
-        const wash = cat && PALETTE?.[cat.slug]?.wash  || '#eef7ee';
-        const ink  = cat && PALETTE?.[cat.slug]?.ink  || '#23664a';
+        const cat = window.STARS_DATA.categories.find(c => c.slug === slug);
+        const tint = cat && PALETTE?.[slug]?.tint || '#cfe6cf'; // fallback mint
+        const wash = cat && PALETTE?.[slug]?.wash  || '#eef7ee';
+        const ink  = cat && PALETTE?.[slug]?.ink  || '#23664a';
         html += `<div class="folder-slot" data-category="${slug}" style="
           --tint: ${tint}; --tint-wash: ${wash}; --tint-ink: ${ink};
         ">` +
