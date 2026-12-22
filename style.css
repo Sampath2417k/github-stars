@@ -528,6 +528,30 @@ body[data-density="spacious"] .tool-desc { font-size: 1rem; }
     font-size: 0.62rem;
 }
 
+/* Lightweight privacy / FOSS labels — inherit currentColor so they never clash with tints */
+.tool-labels {
+    display: inline-flex;
+    gap: 0.35rem;
+    margin-left: 0.4rem;
+    align-items: center;
+}
+
+.tool-labels .tool-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    border-radius: 10px;
+    background: var(--tint-wash, var(--accent-soft));
+    color: var(--tint-ink, var(--ink));
+    white-space: nowrap;
+}
+
+.tool-labels .tool-label.privacy { color: #2a5188; } /* deep blue from android-root palette */
+.tool-labels .tool-label.foss { color: #5a3b98; }   /* deep purple from modules palette */
+
 /* Short "what it does" block: soft tinted surface, deep muted accent bar, dark readable text. */
 .tool-summary {
     padding: 0.55rem 0.7rem 0.6rem;

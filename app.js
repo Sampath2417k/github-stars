@@ -147,6 +147,15 @@
         var head = make('div', 'tool-head');
         head.appendChild(make('h3', '', repo.name));
 
+        // Privacy & FOSS badges (lightweight, theme‑neutral)
+        var labels = make('div', 'tool-labels');
+        var hasPrivacy = /privacy|private/.test((repo.description||'').toLowerCase());
+        var isFoss = /foss|open source/.test((repo.description||'').toLowerCase())
+                    || repo.url && repo.url.indexOf('github.com')>-1 && /offa\/android-foss/.test(repo.url);
+        if (hasPrivacy) labels.appendChild(make('span', 'tool-label privacy', 'Privacy'));
+        if (isFoss) labels.appendChild(make('span', 'tool-label foss', 'FOSS'));
+        head.appendChild(labels);
+
         var stars = make('span', 'tool-stars');
         stars.title = repo.stars + ' GitHub stars';
         stars.appendChild(faIcon('fa-solid fa-star'));
