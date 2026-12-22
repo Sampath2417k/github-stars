@@ -75,15 +75,46 @@
         return i;
     }
 
+    function repoSlug(url) {
+        var match = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/?$/.exec(url || '');
+        if (!match) return null;
+        return encodeURIComponent(match[1]) + '/' + encodeURIComponent(match[2]);
+    }
+
     function toolCard(repo, category, showCategory) {
         var a = make('a', 'tool-card ' + tintClass(category.tint));
         a.href = repo.url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
 
-        if (showCategory) {
-            a.appendChild(make('span', 'tool-cat', category.name));
+        // Preview banner: GitHub's generated repo card, with a tinted icon fallback.
+        var media = make('div', 'tool-media');
+        var fallback = make('span', 'tool-media-fallback');
+        fallback.appendChild(faIcon(category.icon));
+        media.appendChild(fallback);
+
+        var slug = repoSlug(repo.url);
+        if (slug) {
+            var img = document.createElement('img');
+            img.className = 'tool-media-img';
+            img.src = 'https://opengraph.githubassets.com/1/' + slug;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.width = 1200;
+            img.height = 600;
+            img.addEventListener('error', function () {
+                img.remove();
+            });
+            media.appendChild(img);
         }
+
+        if (showCategory) {
+            media.appendChild(make('span', 'tool-cat', category.name));
+        }
+        a.appendChild(media);
+
+        var body = make('div', 'tool-body');
 
         var head = make('div', 'tool-head');
         head.appendChild(make('h3', '', repo.name));
@@ -93,10 +124,10 @@
         stars.appendChild(faIcon('fa-solid fa-star'));
         stars.appendChild(document.createTextNode(' ' + fmtStars(repo.stars)));
         head.appendChild(stars);
-        a.appendChild(head);
+        body.appendChild(head);
 
         if (repo.description) {
-            a.appendChild(make('p', 'tool-desc', repo.description));
+            body.appendChild(make('p', 'tool-desc', repo.description));
         }
 
         var foot = make('div', 'tool-foot');
@@ -111,10 +142,12 @@
             foot.appendChild(make('span', 'tool-lang'));
         }
         var open = make('span', 'tool-open');
+        open.appendChild(document.createTextNode('Open on GitHub '));
         open.appendChild(faIcon('fa-solid fa-arrow-up-right-from-square'));
         foot.appendChild(open);
-        a.appendChild(foot);
+        body.appendChild(foot);
 
+        a.appendChild(body);
         return a;
     }
 
