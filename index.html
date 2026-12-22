@@ -24,6 +24,9 @@
                 <button class="nav-link layout-btn" id="layoutBtn" type="button" title="Customize cards per row and card size">
                     <i class="fa-solid fa-sliders" aria-hidden="true"></i><span class="layout-label">Layout</span>
                 </button>
+                <button class="nav-link layout-btn" id="organizerBtn" type="button" title="Organize starred repos into folders">
+                    <i class="fa-solid fa-folder"></i> Organizer
+                </button>
                 <a class="nav-link" href="https://github.com/Sampath2417k?tab=stars" target="_blank" rel="noopener noreferrer" aria-label="GitHub stars" title="GitHub stars">
                     <span class="gh-label">GitHub</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
@@ -107,7 +110,256 @@
         </div>
     </div>
 
+    <!-- Organizer modal (hidden until the user clicks the Organizer button) -->
+    <div class="modal-backdrop" id="organizerModal" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="organizerTitle">
+            <h2 id="organizerTitle">Category Organizer</h2>
+            <p>Drag the central repo card into one of the eight folder slots to assign it to a category. Assignments are saved in this browser.</p>
+            <div class="organizer-grid" role="grid" aria-label="Organizer grid"></div>
+            <button class="close-organizer" aria-label="Close organizer">&times;</button>
+        </div>
+    </div>
+
+    <style>
+/* -------------------------------------------------
+     Category Organizer (no API key, client‑only)
+     ------------------------------------------------- */
+/* modal backdrop – fixed, centered, semi‑transparent */
+#organizerModal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--paper);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+#organizerModal[hidden] { display: none; }
+
+/* grid of 3×3 slots */
+.organizer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: min(90vw, 960px);
+  background: var(--tint-wash, #f6f5ef);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(34,35,31,0.15);
+}
+
+/* individual cards / folder slots */
+.organizer-card {
+  background: var(--tint, var(--accent-soft));
+  border: 2px solid var(--tint-ink, var(--line));
+  border-radius: 10px;
+  padding: 0.8rem;
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.15s, opacity 0.2s;
+}
+.organizer-card:active { transform: scale(0.96); }
+.organizer-card.central {
+  grid-row: 2 / 3;
+  grid-column: 2 / 3;
+  background: var(--tint, var(--accent-soft));
+  border-color: var(--tint-ink, var(--ink));
+  transform: scale(1.05);
+}
+
+/* folder placeholders – the eight surrounding slots */
+.folder-slot {
+  background: var(--tint-wash, #f6f5ef);
+  border: 2px solid var(--tint-ink, var(--line));
+  border-radius: 10px;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--tint-ink, var(--ink));
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.folder-slot:hover { background: var(--tint, var(--accent-soft)); }
+.folder-label {
+  margin-bottom: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* drag handle inside the central card */
+.drag-handle {
+  font-size: 1.2rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+/* close button inside the modal */
+.close-organizer {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* fallback when no repo is dragged yet */
+.organizer-card.empty .drag-handle {
+  color: var(--muted);
+}
+</style>
+
+    <script>
+/* -------------------------------------------------
+     Category Organizer (no API key, client‑only)
+     ------------------------------------------------- */
+    // 1️⃣ fetch up to 9 public starred repos for a username
+    async function loadUserStars(username) {
+      const repos = [];
+      try {
+        const perPage = 30;               // GitHub max per page
+        const maxItems = 9;                // we only need 9 for a 3×3 grid
+        let page = 1;
+        let fetched;
+        do {
+          const res = await fetch(
+            `https://api.github.com/users/${username}/starred?per_page=${perPage}&page=${page}`,
+            { headers: { Accept: 'application/vnd.github+json' } }
+          );
+          if (!res.ok) throw new Error('GitHub API error');
+          fetched = await res.json();
+          fetched.forEach(r => {
+            if (repos.length < maxItems) {
+              repos.push({
+                url: r.url,
+                name: r.name,
+                description: r.description || '',
+                stars: r.stars,
+                language: r.language
+              });
+            }
+          });
+          page++;
+        } while (repos.length < maxItems && fetched.length === perPage && page <= 3);
+      } catch (e) {
+        console.error('loadUserStars failed', e);
+        alert('Could not fetch stars for that username (may have hit the unauthenticated rate limit).');
+      }
+      return repos;
+    }
+
+    // 2️⃣ render the 3×3 organizer grid inside the modal
+    function renderOrganizerGrid(repos) {
+      const modal = document.getElementById('organizerModal');
+      if (!modal) return;
+      let html = '<div class="organizer-grid" role="grid" aria-label="Organizer grid">';
+      // central "option card" – empty until the user drags a repo into it
+      html += '<div class="organizer-card central empty" data-url="" draggable="true">' +
+                '<span class="drag-handle">⋮</span>' +
+                '<span class="card-title">(repo name will appear here)</span>' +
+                '</div>';
+      // eight folder slots – one for each of the existing categories
+      const folderCategories = [
+        'android-apps', 'android-root', 'modules', 'agent-skills',
+        'android-tools', 'windows-customization', 'ai-tools', 'development'
+      ];
+      folderCategories.forEach(slug => {
+        // look up tint from the existing PALETTE (fallback if not found)
+        const cat = /*STARS_DATA*/ { categories: [] }.categories.find(c => c.slug === slug);
+        const tint = cat && PALETTE?.[cat.slug]?.tint || '#cfe6cf'; // fallback mint
+        const wash = cat && PALETTE?.[cat.slug]?.wash  || '#eef7ee';
+        const ink  = cat && PALETTE?.[cat.slug]?.ink  || '#23664a';
+        html += `<div class="folder-slot" data-category="${slug}" style="
+          --tint: ${tint}; --tint-wash: ${wash}; --tint-ink: ${ink};
+        ">` +
+                '<span class="folder-label">Folder – drag a repo here</span>' +
+                '</div>';
+      });
+      html += '</div>';
+      modal.innerHTML = html;
+
+      // make the central card draggable
+      const central = modal.querySelector('.organizer-card.central');
+      if (central) {
+        central.setAttribute('draggable', 'true');
+        central.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/plain', central.dataset.url || central.name || '');
+          central.style.opacity = '0.5';
+        });
+      }
+
+      // folder slots accept drops
+      modal.querySelectorAll('.folder-slot').forEach(slot => {
+        slot.addEventListener('dragover', e => e.preventDefault());
+        slot.addEventListener('drop', e => {
+          e.preventDefault();
+          const url = e.dataTransfer.getData('text/plain');
+          if (!url) return;
+          const target = e.target.closest('.folder-slot');
+          if (!target) return;
+          const cat = target.dataset.category;
+          // save locally – persists across reloads
+          localStorage.setItem(`org_${url}`, cat);
+          // visual feedback
+          target.textContent = '✔ ' + cat;
+          // reset central card opacity
+          if (central) central.style.opacity = '';
+        });
+      });
+
+      // close modal on background click or Esc
+      modal.addEventListener('click', e => {
+        if (e.target === modal || e.target.classList.contains('close-organizer')) {
+          modal.hidden = true;
+          document.getElementById('organizerBtn').focus();
+        }
+      });
+      // also close on Esc
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !modal.hidden) {
+          modal.hidden = true;
+          document.getElementById('organizerBtn').focus();
+        }
+      });
+    }
+
+    // 3️⃣ entry point – called by the Organizer button
+    window.showOrganizer = async function () {
+      const btn = document.getElementById('organizerBtn');
+      const modal = document.getElementById('organizerModal');
+      if (!btn || !modal) return;
+
+      // toggle visibility
+      modal.hidden = !modal.hidden;
+      if (modal.hidden) return;
+
+      // prompt for a GitHub username (public stars only)
+      const username = prompt('Enter a GitHub username (public stars only):', 'Sampath2417k');
+      if (!username) { modal.hidden = true; return; }
+
+      const repos = await loadUserStars(username);
+      if (repos.length === 0) {
+        alert('No starred repos found or username not found.');
+        modal.hidden = true;
+        return;
+      }
+      renderOrganizerGrid(repos);
+    };
+    </script>
+
     <script src="data.js"></script>
     <script src="app.js"></script>
 </body>
+</html>
 </html>
