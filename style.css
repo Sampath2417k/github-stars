@@ -271,7 +271,7 @@ main {
 .category-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 14px 34px rgba(34, 35, 31, 0.09);
-    border-color: #c4c4b5;
+    border-color: var(--tint, #c4c4b5);
 }
 
 .category-card:focus-visible {
@@ -290,7 +290,7 @@ main {
 
 .category-icon {
     font-size: 3rem;
-    color: rgba(34, 35, 31, 0.86);
+    color: var(--tint-ink, rgba(34, 35, 31, 0.86));
 }
 
 .category-info {
@@ -342,7 +342,7 @@ main {
     gap: 0.45rem;
     font-size: 0.82rem;
     font-weight: 800;
-    color: var(--accent);
+    color: var(--tint-ink, var(--accent));
     letter-spacing: 0.01em;
     margin-top: auto;
 }
@@ -377,7 +377,7 @@ main {
 .tool-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 36px rgba(34, 35, 31, 0.11);
-    border-color: #c4c4b5;
+    border-color: var(--tint, #c4c4b5);
 }
 
 .tool-card:focus-visible {
@@ -424,8 +424,8 @@ main {
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.07em;
-    background: var(--tint, var(--paper));
-    color: var(--ink);
+    background: var(--tint-wash, var(--tint, var(--paper)));
+    color: var(--tint-ink, var(--ink));
     border-radius: 6px;
     padding: 0.22rem 0.55rem;
     box-shadow: 0 2px 8px rgba(34, 35, 31, 0.12);
@@ -462,10 +462,10 @@ main {
     margin-top: 0.1rem;
     padding: 0.2rem 0.5rem;
     border-radius: 99px;
-    background: var(--accent-soft);
+    background: var(--tint-wash, var(--accent-soft));
     font-size: 0.72rem;
     font-weight: 800;
-    color: var(--accent);
+    color: var(--tint-ink, var(--accent));
     white-space: nowrap;
     flex: none;
 }
@@ -474,12 +474,21 @@ main {
     font-size: 0.62rem;
 }
 
+/* Short "what it does" block: soft tinted surface, deep muted accent bar, dark readable text. */
+.tool-summary {
+    padding: 0.55rem 0.7rem 0.6rem;
+    background: var(--tint-wash, #f6f5ef);
+    border-left: 3px solid var(--tint-ink, var(--line));
+    border-radius: 10px;
+}
+
 .tool-desc {
-    font-size: 0.87rem;
-    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #26271f;
     line-height: 1.5;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -532,7 +541,7 @@ main {
 }
 
 .tool-card:hover .tool-open {
-    color: var(--accent);
+    color: var(--tint-ink, var(--accent));
 }
 
 .tool-card:hover .tool-open i {

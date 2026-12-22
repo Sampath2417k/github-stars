@@ -46,6 +46,33 @@
         'Assembly': '#6E4C13'
     };
 
+    // Soft per-category palette: gentle pastel surface + a deep, muted ink for accents.
+    // Applied as CSS variables (--tint, --tint-wash, --tint-ink) on cards; keeps text dark and readable.
+    var PALETTE = {
+        'android-apps':          { tint: '#cfe6cf', wash: '#eef7ee', ink: '#23664a' },
+        'android-root':          { tint: '#c9daee', wash: '#eef4fa', ink: '#2a5188' },
+        'modules':               { tint: '#dcd0f0', wash: '#f4f0fb', ink: '#5a3b98' },
+        'agent-skills':          { tint: '#f2ddb0', wash: '#fbf5e8', ink: '#85560f' },
+        'android-tools':         { tint: '#bfe4dc', wash: '#ecf8f5', ink: '#1c665c' },
+        'windows-customization': { tint: '#ccd4ee', wash: '#f0f3fb', ink: '#3c4c96' },
+        'ai-tools':              { tint: '#f0cdd8', wash: '#fbeef3', ink: '#92364f' },
+        'development':           { tint: '#f6d8bf', wash: '#fdf3ea', ink: '#96501c' },
+        'learning-resources':    { tint: '#dfe8c0', wash: '#f5f9eb', ink: '#556a1c' },
+        'privacy-security':      { tint: '#cfd8e0', wash: '#f1f5f8', ink: '#3a5066' },
+        'productivity':          { tint: '#e6d2ea', wash: '#f8f1fa', ink: '#6d3a7c' },
+        'media':                 { tint: '#f2c9bd', wash: '#fcf1ed', ink: '#9c4328' },
+        'hardware-engineering':  { tint: '#e8dcc4', wash: '#faf6ee', ink: '#6b5322' },
+        'other':                 { tint: '#dfe2e3', wash: '#f4f5f5', ink: '#4b565c' }
+    };
+
+    function applyPalette(el, category) {
+        var p = category && PALETTE[category.slug];
+        if (!p || !el) return;
+        el.style.setProperty('--tint', p.tint);
+        el.style.setProperty('--tint-wash', p.wash);
+        el.style.setProperty('--tint-ink', p.ink);
+    }
+
     function tintClass(tint) {
         return TINT_CLASS[tint] || 'tint-coral';
     }
@@ -83,6 +110,7 @@
 
     function toolCard(repo, category, showCategory) {
         var a = make('a', 'tool-card ' + tintClass(category.tint));
+        applyPalette(a, category);
         a.href = repo.url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
@@ -127,7 +155,9 @@
         body.appendChild(head);
 
         if (repo.description) {
-            body.appendChild(make('p', 'tool-desc', repo.description));
+            var summary = make('div', 'tool-summary');
+            summary.appendChild(make('p', 'tool-desc', repo.description));
+            body.appendChild(summary);
         }
 
         var foot = make('div', 'tool-foot');
@@ -153,6 +183,7 @@
 
     function categoryCard(category) {
         var a = make('a', 'category-card ' + tintClass(category.tint));
+        applyPalette(a, category);
         a.href = 'category.html?cat=' + encodeURIComponent(category.slug);
 
         var media = make('div', 'category-media');
@@ -301,6 +332,7 @@
         var badge = document.getElementById('categoryBadge');
         if (badge) {
             badge.classList.add(tintClass(category.tint));
+            applyPalette(badge, category);
             badge.replaceChildren(faIcon(category.icon));
         }
 
