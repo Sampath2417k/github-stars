@@ -21,8 +21,11 @@
             </a>
             <nav class="nav" aria-label="Main navigation">
                 <a class="nav-link" href="index.html">Directory</a>
-                <a class="nav-link" href="https://github.com/Sampath2417k?tab=stars" target="_blank" rel="noopener noreferrer">
-                    GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <button class="nav-link layout-btn" id="layoutBtn" type="button" title="Customize cards per row and card size">
+                    <i class="fa-solid fa-sliders" aria-hidden="true"></i><span class="layout-label">Layout</span>
+                </button>
+                <a class="nav-link" href="https://github.com/Sampath2417k?tab=stars" target="_blank" rel="noopener noreferrer" aria-label="GitHub stars" title="GitHub stars">
+                    <span class="gh-label">GitHub</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
             </nav>
         </div>
@@ -78,6 +81,31 @@
     <footer class="footer">
         <p>STARS DIRECTORY // <span data-total-tools>500</span> TOOLS // <span data-total-categories>14</span> CATEGORIES</p>
     </footer>
+
+    <div class="modal-backdrop" id="layoutModal" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="layoutTitle">
+            <h2 id="layoutTitle">Layout</h2>
+            <p>Choose how many cards fit per row and how large they feel. Auto fills the width of your screen. Saved in this browser.</p>
+            <div class="field-label">Cards per row</div>
+            <div class="seg-group" id="colsGroup" role="group" aria-label="Cards per row">
+                <button class="seg-btn" type="button" data-cols="auto">Auto</button>
+                <button class="seg-btn" type="button" data-cols="3">3</button>
+                <button class="seg-btn" type="button" data-cols="4">4</button>
+                <button class="seg-btn" type="button" data-cols="5">5</button>
+                <button class="seg-btn" type="button" data-cols="6">6</button>
+            </div>
+            <div class="field-label">Card size</div>
+            <div class="seg-group" id="densityGroup" role="group" aria-label="Card size">
+                <button class="seg-btn" type="button" data-density="compact">Compact</button>
+                <button class="seg-btn" type="button" data-density="comfortable">Comfortable</button>
+                <button class="seg-btn" type="button" data-density="spacious">Spacious</button>
+            </div>
+            <div class="modal-actions">
+                <button class="seg-btn" type="button" id="resetLayoutBtn">Reset</button>
+                <button class="seg-btn primary" type="button" id="closeLayoutBtn">Done</button>
+            </div>
+        </div>
+    </div>
 
     <script src="data.js"></script>
     <script src="app.js"></script>

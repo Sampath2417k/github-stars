@@ -403,6 +403,96 @@
         run();
     }
 
+    /* ---------- Layout preferences (cards per row + card size) ---------- */
+
+    var LAYOUT_KEY = 'stars_layout_v1';
+    var VALID_COLS = ['auto', '3', '4', '5', '6'];
+    var VALID_DENSITY = ['compact', 'comfortable', 'spacious'];
+    var layout = { cols: 'auto', density: 'comfortable' };
+
+    function loadLayout() {
+        try {
+            var saved = JSON.parse(window.localStorage.getItem(LAYOUT_KEY) || '{}') || {};
+            if (VALID_COLS.indexOf(String(saved.cols)) !== -1) layout.cols = String(saved.cols);
+            if (VALID_DENSITY.indexOf(String(saved.density)) !== -1) layout.density = String(saved.density);
+        } catch (e) { /* private mode / blocked storage: keep defaults */ }
+    }
+
+    function saveLayout() {
+        try { window.localStorage.setItem(LAYOUT_KEY, JSON.stringify(layout)); } catch (e) { /* ignore */ }
+    }
+
+    function syncLayoutButtons() {
+        document.querySelectorAll('#colsGroup .seg-btn').forEach(function (b) {
+            var on = b.getAttribute('data-cols') === layout.cols;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('#densityGroup .seg-btn').forEach(function (b) {
+            var on = b.getAttribute('data-density') === layout.density;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+    }
+
+    function applyLayout() {
+        document.body.setAttribute('data-cols', layout.cols);
+        document.body.setAttribute('data-density', layout.density);
+        syncLayoutButtons();
+    }
+
+    function initLayout() {
+        loadLayout();
+        applyLayout();
+
+        var openBtn = document.getElementById('layoutBtn');
+        var modal = document.getElementById('layoutModal');
+        if (!openBtn || !modal) return;
+        var closeBtn = document.getElementById('closeLayoutBtn');
+        var resetBtn = document.getElementById('resetLayoutBtn');
+
+        function open() {
+            syncLayoutButtons();
+            modal.hidden = false;
+            if (closeBtn) closeBtn.focus();
+        }
+        function close() {
+            modal.hidden = true;
+            openBtn.focus();
+        }
+
+        openBtn.addEventListener('click', open);
+        if (closeBtn) closeBtn.addEventListener('click', close);
+        if (resetBtn) resetBtn.addEventListener('click', function () {
+            layout = { cols: 'auto', density: 'comfortable' };
+            saveLayout();
+            applyLayout();
+        });
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) close();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !modal.hidden) close();
+        });
+
+        modal.querySelectorAll('#colsGroup .seg-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                layout.cols = b.getAttribute('data-cols');
+                saveLayout();
+                applyLayout();
+            });
+        });
+        modal.querySelectorAll('#densityGroup .seg-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                layout.density = b.getAttribute('data-density');
+                saveLayout();
+                applyLayout();
+            });
+        });
+    }
+
+    initLayout();
+
     if (document.body.dataset.page === 'category') {
         initCategory();
     } else {
