@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -110,9 +110,345 @@
         text-align: center;
         color: var(--muted);
     }
-</style>>
+
+/* Unified Navigation Bar */
+#unified-nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+  background: rgba(11, 11, 10, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(245, 242, 234, 0.15);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#unified-nav-bar * {
+  box-sizing: border-box;
+}
+
+.unified-nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.unified-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5f2ea;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.unified-nav-brand:hover {
+  opacity: 0.8;
+}
+
+.unified-nav-brand svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.unified-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.unified-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: #a8a49a;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+  background: transparent;
+}
+
+.unified-nav-link:hover,
+.unified-nav-link.active {
+  color: #f5f2ea;
+  border-color: rgba(245, 242, 234, 0.25);
+  background: rgba(245, 242, 234, 0.06);
+}
+
+.unified-nav-link .nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.unified-nav-projects {
+  position: relative;
+}
+
+.unified-nav-projects-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 234, 0.2);
+  color: #f5f2ea;
+  background: rgba(245, 242, 234, 0.08);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.unified-nav-projects-btn:hover {
+  background: rgba(245, 242, 234, 0.15);
+  border-color: rgba(245, 242, 234, 0.35);
+}
+
+.unified-nav-projects-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 280px;
+  background: #1a1917;
+  border: 1px solid rgba(245, 242, 234, 0.15);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 0.2s ease;
+  z-index: 10001;
+}
+
+.unified-nav-projects:hover .unified-nav-projects-dropdown,
+.unified-nav-projects:focus-within .unified-nav-projects-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.unified-nav-project-header {
+  padding: 8px 12px 12px;
+  border-bottom: 1px solid rgba(245, 242, 234, 0.1);
+  margin: -12px -12px 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #a8a49a;
+}
+
+.unified-nav-project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.unified-nav-project-item {
+  margin: 0;
+}
+
+.unified-nav-project-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #e7e1d5;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.unified-nav-project-link:hover {
+  background: rgba(245, 242, 234, 0.08);
+  color: #f5f2ea;
+}
+
+.unified-nav-project-link.current {
+  background: rgba(240, 79, 45, 0.15);
+  color: #f04f2d;
+}
+
+.unified-nav-project-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.unified-nav-project-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.unified-nav-project-name {
+  display: block;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unified-nav-project-desc {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #a8a49a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unified-nav-divider {
+  height: 1px;
+  background: rgba(245, 242, 234, 0.1);
+  margin: 8px 0;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .unified-nav-inner {
+    height: auto;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+  
+  .unified-nav-brand span {
+    display: none;
+  }
+  
+  .unified-nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(245, 242, 234, 0.1);
+  }
+  
+  .unified-nav-link span {
+    display: none;
+  }
+  
+  .unified-nav-link {
+    padding: 8px 10px;
+  }
+  
+  .unified-nav-projects-dropdown {
+    right: 0;
+    left: auto;
+    min-width: 260px;
+  }
+}
+
+/* Ensure page content isn't hidden behind fixed nav */
+body {
+  padding-top: 56px;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 100px;
+  }
+}
+
+  >
 </head>
-<body>    <div class="hero-section">
+
+  <div id="unified-nav-bar" role="navigation" aria-label="Site navigation">
+  <div class="unified-nav-inner">
+    <a class="unified-nav-brand" href="https://sampath2417k.github.io/" aria-label="Sampath2417k - Home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M12 28 17 9l15 11L47 9l5 19v9c0 11-8 18-20 18S12 48 12 37z" fill="currentColor"/>
+        <circle cx="24" cy="35" r="8" fill="currentColor"/>
+        <circle cx="40" cy="35" r="8" fill="currentColor"/>
+        <circle cx="24" cy="35" r="3" fill="#f5f2ea"/>
+        <circle cx="40" cy="35" r="3" fill="#f5f2ea"/>
+        <path d="m28 44 4-5 4 5-4 4z" fill="#f04f2d"/>
+      </svg>
+      <span>Sampath2417k</span>
+    </a>
+    
+    <div class="unified-nav-links">
+      <a class="unified-nav-link" href="https://sampath2417k.github.io/#about" data-page="about">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+        <span>About</span>
+      </a>
+      <a class="unified-nav-link" href="https://sampath2417k.github.io/#work" data-page="work">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <path d="M8 21h8M12 17v4"/>
+        </svg>
+        <span>Work</span>
+      </a>
+      <a class="unified-nav-link" href="https://sampath2417k.github.io/#contact" data-page="contact">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>Contact</span>
+      </a>
+    </div>
+    
+    <div class="unified-nav-projects">
+      <button class="unified-nav-projects-btn" aria-expanded="false" aria-haspopup="true" aria-label="Browse projects">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="7" height="9" rx="1"/>
+          <rect x="15" y="3" width="7" height="9" rx="1"/>
+          <rect x="2" y="15" width="7" height="9" rx="1"/>
+          <rect x="15" y="15" width="7" height="9" rx="1"/>
+        </svg>
+        <span>Projects</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="unified-nav-projects-dropdown" role="menu" id="projectsDropdown">
+        <div class="unified-nav-project-header">All Projects</div>
+        <ul class="unified-nav-project-list" id="projectsList">
+          <!-- Populated by JavaScript -->
+        </ul>
+        <div class="unified-nav-divider"></div>
+        <div class="unified-nav-project-header">Profile</div>
+        <ul class="unified-nav-project-list">
+          <li class="unified-nav-project-item">
+            <a class="unified-nav-project-link" href="https://github.com/Sampath2417k" target="_blank" rel="noopener">
+              <svg class="unified-nav-project-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.305-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              <span class="unified-nav-project-name">GitHub Profile</span>
+              <span class="unified-nav-project-desc">View all repositories</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="hero-section">
         <div class="hero-content">
             <h1>Sampath2417k<br><span class="accent">GitHub Stars</span></h1>
             <p class="hero-desc">500 Curated Starred Repositories</p>
@@ -130,7 +466,7 @@
     </div>
     <header>
         <h1>Sampath2417k GitHub Stars</h1>
-        <p>500 Starred Repositories • Categorized & Searchable</p>
+        <p>500 Starred Repositories â€¢ Categorized & Searchable</p>
     </header>
     
     <div class="search-wrap">
@@ -170,7 +506,7 @@
   },
   {
     "name": "Netmirror",
-    "description": "Ad-free, privacy-hardened NetMirror Android APK by smartworldarafath — Redesigned Liquid Glass UI, 120Hz VRR, tablet support, automated ad bypass & zero-tracker security.",
+    "description": "Ad-free, privacy-hardened NetMirror Android APK by smartworldarafath â€” Redesigned Liquid Glass UI, 120Hz VRR, tablet support, automated ad bypass & zero-tracker security.",
     "stars": 19,
     "language": "Smali",
     "category": "Android & Mobile Modding",
@@ -306,7 +642,7 @@
   },
   {
     "name": "academic-research-skills",
-    "description": "Academic Research Skills for Claude Code: research → write → review → revise → finalize",
+    "description": "Academic Research Skills for Claude Code: research â†’ write â†’ review â†’ revise â†’ finalize",
     "stars": 61119,
     "language": "Python",
     "category": "Android & Mobile Modding",
@@ -482,7 +818,7 @@
   },
   {
     "name": "awesome-oss-alternatives",
-    "description": "Awesome list of open-source startup alternatives to well-known SaaS products 🚀",
+    "description": "Awesome list of open-source startup alternatives to well-known SaaS products ðŸš€",
     "stars": 19960,
     "language": "Python",
     "category": "Development & Programming",
@@ -498,7 +834,7 @@
   },
   {
     "name": "Programming-Books-Livros-de-programacao",
-    "description": "(PT-Br) Livros de programação/computação ",
+    "description": "(PT-Br) Livros de programaÃ§Ã£o/computaÃ§Ã£o ",
     "stars": 272,
     "language": null,
     "category": "Other",
@@ -538,7 +874,7 @@
   },
   {
     "name": "distilly",
-    "description": "Distilly — Distill how they think into reusable Skills for any Agent or Bot. Formerly Colleague Skill（原同事 Skill）.",
+    "description": "Distilly â€” Distill how they think into reusable Skills for any Agent or Bot. Formerly Colleague Skillï¼ˆåŽŸåŒäº‹ Skillï¼‰.",
     "stars": 27234,
     "language": "Python",
     "category": "AI & LLM Tools",
@@ -618,7 +954,7 @@
   },
   {
     "name": "Adb-Device-Manager",
-    "description": "Dual-control Android management for Windows — ADB Mode (scrcpy GUI mirroring & control) and App Mode (calls, media, notifications, Audio Cast).",
+    "description": "Dual-control Android management for Windows â€” ADB Mode (scrcpy GUI mirroring & control) and App Mode (calls, media, notifications, Audio Cast).",
     "stars": 681,
     "language": "HTML",
     "category": "Android & Mobile Modding",
@@ -642,7 +978,7 @@
   },
   {
     "name": "portmaster",
-    "description": "🏔 Love Freedom - ❌ Block Mass Surveillance",
+    "description": "ðŸ” Love Freedom - âŒ Block Mass Surveillance",
     "stars": 14492,
     "language": "Go",
     "category": "Other",
@@ -698,7 +1034,7 @@
   },
   {
     "name": "AmogOS",
-    "description": "ඞ Among-us themed OS.",
+    "description": "à¶ž Among-us themed OS.",
     "stars": 1828,
     "language": null,
     "category": "Windows & Productivity",
@@ -706,7 +1042,7 @@
   },
   {
     "name": "Awesome-CustomROM",
-    "description": "Awesome-CustomROM: Explore the World of Custom Android Experiences! Dive into a collection of the best Custom ROMs, featuring cutting-edge features, enhanced performance, and a vibrant developer community. Elevate your Android experience beyond the ordinary! 🌐🚀 #CustomROMs #AndroidDev #OpenSource #XiaomiEU #HyperOS #OriginOS",
+    "description": "Awesome-CustomROM: Explore the World of Custom Android Experiences! Dive into a collection of the best Custom ROMs, featuring cutting-edge features, enhanced performance, and a vibrant developer community. Elevate your Android experience beyond the ordinary! ðŸŒðŸš€ #CustomROMs #AndroidDev #OpenSource #XiaomiEU #HyperOS #OriginOS",
     "stars": 282,
     "language": null,
     "category": "Android & Mobile Modding",
@@ -722,7 +1058,7 @@
   },
   {
     "name": "VBMetaDisguiser",
-    "description": "A Magisk module to disguise the props of vbmeta / 一个用于伪装 VBMeta 属性的 Magisk 模块",
+    "description": "A Magisk module to disguise the props of vbmeta / ä¸€ä¸ªç”¨äºŽä¼ªè£… VBMeta å±žæ€§çš„ Magisk æ¨¡å—",
     "stars": 104,
     "language": "Shell",
     "category": "Other",
@@ -802,7 +1138,7 @@
   },
   {
     "name": "device_faker",
-    "description": "自定义配置Zygisk机型伪装",
+    "description": "è‡ªå®šä¹‰é…ç½®Zygiskæœºåž‹ä¼ªè£…",
     "stars": 968,
     "language": "Rust",
     "category": "Other",
@@ -834,7 +1170,7 @@
   },
   {
     "name": "DriFiCrack",
-    "description": "Brute Force Tool to Crack Wi-Fi Passwords (Android Rooted Only)",
+    "description": "Brute ForceÂ Tool to Crack Wi-Fi Passwords (Android Rooted Only)",
     "stars": 224,
     "language": "JavaScript",
     "category": "Android & Mobile Modding",
@@ -914,7 +1250,7 @@
   },
   {
     "name": "AnExplorer",
-    "description": "📁 Another Android Explorer ( File Manager ) is an All-in-One Open source file manager. AnExplorer File Manager (File Explorer) is designed for all android devices including Phones, Phablets, Tablets, Chromecast, Wear OS, Android TV and Chromebooks. It's a fully designed with Material guidelines by Google.",
+    "description": "ðŸ“ Another Android Explorer ( File Manager ) is an All-in-One Open source file manager. AnExplorer File Manager (File Explorer) is designed for all android devices including Phones, Phablets, Tablets, Chromecast, Wear OS, Android TV and Chromebooks. It's a fully designed with Material guidelines by Google.",
     "stars": 2080,
     "language": "Java",
     "category": "Android & Mobile Modding",
@@ -946,7 +1282,7 @@
   },
   {
     "name": "BluetoothHook",
-    "description": "BluetoothHook - 向 Android 系统蓝牙扫描结果中注入虚拟 BLE 设备",
+    "description": "BluetoothHook - å‘ Android ç³»ç»Ÿè“ç‰™æ‰«æç»“æžœä¸­æ³¨å…¥è™šæ‹Ÿ BLE è®¾å¤‡",
     "stars": 61,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -970,7 +1306,7 @@
   },
   {
     "name": "Cleaner-Royall",
-    "description": "🚀 𝗔 𝗠𝗼𝘀𝘁 𝗔𝗱𝘃𝗮𝗻𝗰𝗲 𝗖𝗹𝗲𝗮𝗻𝗲𝗿 𝗙𝗼𝗿 𝗔𝗻𝗱𝗿𝗼𝗶𝗱 [Root]",
+    "description": "ðŸš€ ð—” ð— ð—¼ð˜€ð˜ ð—”ð—±ð˜ƒð—®ð—»ð—°ð—² ð—–ð—¹ð—²ð—®ð—»ð—²ð—¿ ð—™ð—¼ð—¿ ð—”ð—»ð—±ð—¿ð—¼ð—¶ð—± [Root]",
     "stars": 260,
     "language": "HTML",
     "category": "Android & Mobile Modding",
@@ -1018,7 +1354,7 @@
   },
   {
     "name": "Hyper5GSwitch",
-    "description": "在移动网络面板中添加 5G 开关，仅适用于支持5G网络并搭载 HyperOS 的设备",
+    "description": "åœ¨ç§»åŠ¨ç½‘ç»œé¢æ¿ä¸­æ·»åŠ  5G å¼€å…³ï¼Œä»…é€‚ç”¨äºŽæ”¯æŒ5Gç½‘ç»œå¹¶æ­è½½ HyperOS çš„è®¾å¤‡",
     "stars": 39,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -1026,7 +1362,7 @@
   },
   {
     "name": "fingerprint-cataloge",
-    "description": "Модуль для управления пользовательскими иконками и анимациями отпечатка пальца",
+    "description": "ÐœÐ¾Ð´ÑƒÐ»ÑŒ Ð´Ð»Ñ ÑƒÐ¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ñ Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒÑÐºÐ¸Ð¼Ð¸ Ð¸ÐºÐ¾Ð½ÐºÐ°Ð¼Ð¸ Ð¸ Ð°Ð½Ð¸Ð¼Ð°Ñ†Ð¸ÑÐ¼Ð¸ Ð¾Ñ‚Ð¿ÐµÑ‡Ð°Ñ‚ÐºÐ° Ð¿Ð°Ð»ÑŒÑ†Ð°",
     "stars": 39,
     "language": "Kotlin",
     "category": "Other",
@@ -1050,7 +1386,7 @@
   },
   {
     "name": "com.niki914.zafiro",
-    "description": "Zafiro AI Agent | 换源小布 · Phone/Browser-Use · Xposed Patching · Shell · SSH · Python · Web Search. Supports Skills & MCP, built with M3E, runs via Shizuku.",
+    "description": "Zafiro AI Agent | æ¢æºå°å¸ƒ Â· Phone/Browser-Use Â· Xposed Patching Â· Shell Â· SSH Â· Python Â· Web Search. Supports Skills & MCP, built with M3E, runs via Shizuku.",
     "stars": 174,
     "language": null,
     "category": "Android & Mobile Modding",
@@ -1082,7 +1418,7 @@
   },
   {
     "name": "DPIS",
-    "description": "独立调节应用 DPI 与字体缩放 | Per-app DPI and font scaling",
+    "description": "ç‹¬ç«‹è°ƒèŠ‚åº”ç”¨ DPI ä¸Žå­—ä½“ç¼©æ”¾ | Per-app DPI and font scaling",
     "stars": 127,
     "language": "Kotlin",
     "category": "Other",
@@ -1098,7 +1434,7 @@
   },
   {
     "name": "io.github.howard20181.notificationiconfix",
-    "description": "Notification Icon Fix / 通知图标修复",
+    "description": "Notification Icon Fix / é€šçŸ¥å›¾æ ‡ä¿®å¤",
     "stars": 80,
     "language": null,
     "category": "Other",
@@ -1162,7 +1498,7 @@
   },
   {
     "name": "Fastcharge-next",
-    "description": "⚡ Magisk Module to boost charging speed with smart tweaks.",
+    "description": "âš¡ Magisk Module to boost charging speed with smart tweaks.",
     "stars": 56,
     "language": "Shell",
     "category": "Android & Mobile Modding",
@@ -1218,7 +1554,7 @@
   },
   {
     "name": "Thanox",
-    "description": "I am thanos! 😈 👌",
+    "description": "I am thanos! ðŸ˜ˆ ðŸ‘Œ",
     "stars": 3413,
     "language": "Java",
     "category": "Android & Mobile Modding",
@@ -1306,7 +1642,7 @@
   },
   {
     "name": "Pdf_Tools",
-    "description": "Privacy-first, offline PDF editor for Android. Merge, split, compress, convert and annotate PDFs — 100% on-device, no internet required.",
+    "description": "Privacy-first, offline PDF editor for Android. Merge, split, compress, convert and annotate PDFs â€” 100% on-device, no internet required.",
     "stars": 754,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -1346,7 +1682,7 @@
   },
   {
     "name": "android-foss",
-    "description": "A list of Free and Open Source Software (FOSS) for Android – saving Freedom and Privacy.",
+    "description": "A list of Free and Open Source Software (FOSS) for Android â€“ saving Freedom and Privacy.",
     "stars": 11941,
     "language": "Python",
     "category": "Android & Mobile Modding",
@@ -1378,7 +1714,7 @@
   },
   {
     "name": "computer-science",
-    "description": "🎓 Path to a free self-taught education in Computer Science!",
+    "description": "ðŸŽ“ Path to a free self-taught education in Computer Science!",
     "stars": 213705,
     "language": "HTML",
     "category": "Other",
@@ -1442,7 +1778,7 @@
   },
   {
     "name": "RuView",
-    "description": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
+    "description": "Ï€ RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection â€” all without a single pixel of video.",
     "stars": 107728,
     "language": "Rust",
     "category": "Development & Programming",
@@ -1482,7 +1818,7 @@
   },
   {
     "name": "awesome",
-    "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]",
+    "description": "ðŸ˜Ž Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]",
     "stars": 554816,
     "language": null,
     "category": "Other",
@@ -1570,7 +1906,7 @@
   },
   {
     "name": "DebloaterTool",
-    "description": "Optimize Windows by removing bloatware and disabling unwanted services. ⚙️✨",
+    "description": "Optimize Windows by removing bloatware and disabling unwanted services. âš™ï¸âœ¨",
     "stars": 11,
     "language": "C#",
     "category": "Windows & Productivity",
@@ -1634,7 +1970,7 @@
   },
   {
     "name": "agentlytics",
-    "description": "Comprehensive analytics dashboard for AI coding agents — Cursor, Windsurf, Claude Code, VS Code Copilot, Zed, Antigravity, OpenCode, Command Code",
+    "description": "Comprehensive analytics dashboard for AI coding agents â€” Cursor, Windsurf, Claude Code, VS Code Copilot, Zed, Antigravity, OpenCode, Command Code",
     "stars": 601,
     "language": "JavaScript",
     "category": "AI & LLM Tools",
@@ -1690,7 +2026,7 @@
   },
   {
     "name": "neohtop",
-    "description": "💪🏻 Blazing-fast system monitoring for your desktop (built with Rust, Tauri & Svelte)",
+    "description": "ðŸ’ªðŸ» Blazing-fast system monitoring for your desktop (built with Rust, Tauri & Svelte)",
     "stars": 9645,
     "language": "Svelte",
     "category": "Windows & Productivity",
@@ -1714,7 +2050,7 @@
   },
   {
     "name": "STranslate",
-    "description": "A ready-to-go translation ocr tool developed with WPF/WPF 开发的一款即用即走的翻译、OCR工具",
+    "description": "A ready-to-go translation ocr tool developed with WPF/WPF å¼€å‘çš„ä¸€æ¬¾å³ç”¨å³èµ°çš„ç¿»è¯‘ã€OCRå·¥å…·",
     "stars": 8960,
     "language": "C#",
     "category": "Other",
@@ -1730,7 +2066,7 @@
   },
   {
     "name": "yasb-themes",
-    "description": "🎨 Theme repository for YASB.",
+    "description": "ðŸŽ¨ Theme repository for YASB.",
     "stars": 473,
     "language": "CSS",
     "category": "Windows & Productivity",
@@ -1762,7 +2098,7 @@
   },
   {
     "name": "games",
-    "description": "Archived — A list of games, add-ons, maps, etc. hosted on GitHub. Any genre. Any platform. Any engine.",
+    "description": "Archived â€” A list of games, add-ons, maps, etc. hosted on GitHub. Any genre. Any platform. Any engine.",
     "stars": 25035,
     "language": null,
     "category": "Other",
@@ -1834,7 +2170,7 @@
   },
   {
     "name": "COPG",
-    "description": "Advanced per-app device / CPU / GPU spoofer for rooted Android — device profiles, per-app CPU models, prop & Android-ID spoofing, all driven by a full on-device WebUI. Zygisk module for KernelSU / Magisk / APatch.",
+    "description": "Advanced per-app device / CPU / GPU spoofer for rooted Android â€” device profiles, per-app CPU models, prop & Android-ID spoofing, all driven by a full on-device WebUI. Zygisk module for KernelSU / Magisk / APatch.",
     "stars": 454,
     "language": "JavaScript",
     "category": "Android & Mobile Modding",
@@ -1850,7 +2186,7 @@
   },
   {
     "name": "OpenClaude-Portable",
-    "description": "Run Claude Code from a USB drive on any PC — no installation required.",
+    "description": "Run Claude Code from a USB drive on any PC â€” no installation required.",
     "stars": 1,
     "language": null,
     "category": "Android & Mobile Modding",
@@ -2138,7 +2474,7 @@
   },
   {
     "name": "thunderbird-android",
-    "description": "Thunderbird for Android – Open Source Email App for Android (fka K-9 Mail)",
+    "description": "Thunderbird for Android â€“ Open Source Email App for Android (fka K-9 Mail)",
     "stars": 14418,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -2178,7 +2514,7 @@
   },
   {
     "name": "revenge-manager",
-    "description": "🤖 Application to use Revenge on Android",
+    "description": "ðŸ¤– Application to use Revenge on Android",
     "stars": 766,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -2194,7 +2530,7 @@
   },
   {
     "name": "uni-apks",
-    "description": "📦 Pre-built APKs from various patch sources",
+    "description": "ðŸ“¦ Pre-built APKs from various patch sources",
     "stars": 692,
     "language": "Python",
     "category": "Android & Mobile Modding",
@@ -2314,7 +2650,7 @@
   },
   {
     "name": "Daijishou",
-    "description": "Daijishō is a retro launcher that manages your retro games libraries. This repo is for assets and served as a main page.",
+    "description": "DaijishÅ is a retro launcher that manages your retro games libraries. This repo is for assets and served as a main page.",
     "stars": 2028,
     "language": "Python",
     "category": "Android & Mobile Modding",
@@ -2346,7 +2682,7 @@
   },
   {
     "name": "revanced-manager",
-    "description": "💊 Application to use ReVanced on Android ",
+    "description": "ðŸ’Š Application to use ReVanced on Android ",
     "stars": 30492,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -2458,7 +2794,7 @@
   },
   {
     "name": "HookTool",
-    "description": "简易的 Hook 工具，旨在降低 Hook 编写复杂度",
+    "description": "ç®€æ˜“çš„ Hook å·¥å…·ï¼Œæ—¨åœ¨é™ä½Ž Hook ç¼–å†™å¤æ‚åº¦",
     "stars": 84,
     "language": "Java",
     "category": "Other",
@@ -2506,7 +2842,7 @@
   },
   {
     "name": "Seal",
-    "description": "🦭 Video/Audio Downloader for Android, based on yt-dlp",
+    "description": "ðŸ¦­ Video/Audio Downloader for Android, based on yt-dlp",
     "stars": 31742,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -2770,7 +3106,7 @@
   },
   {
     "name": "appteka-android",
-    "description": "💊 Appteka is an alternative store for Android",
+    "description": "ðŸ’Š Appteka is an alternative store for Android",
     "stars": 1533,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -2858,7 +3194,7 @@
   },
   {
     "name": "Fold_Switcher",
-    "description": "折叠屏切换器 | Switch between various folding states on foldable devices",
+    "description": "æŠ˜å å±åˆ‡æ¢å™¨ | Switch between various folding states on foldable devices",
     "stars": 130,
     "language": "Kotlin",
     "category": "Other",
@@ -2914,7 +3250,7 @@
   },
   {
     "name": "dualapp-mediastore-compatibility",
-    "description": "安卓双开/分身 MediaStore 兼容性测试。Tuning of Android MediaStore & File IO compatibility issues between HostProfile App and WorkProfile/DualApp/MultiApp.",
+    "description": "å®‰å“åŒå¼€/åˆ†èº« MediaStore å…¼å®¹æ€§æµ‹è¯•ã€‚Tuning of Android MediaStore & File IO compatibility issues between HostProfile App and WorkProfile/DualApp/MultiApp.",
     "stars": 57,
     "language": "Java",
     "category": "Android & Mobile Modding",
@@ -2922,7 +3258,7 @@
   },
   {
     "name": "OwnDroid",
-    "description": "使用安卓Device owner特权管理你的设备。Use Android Device owner privilege to manage your device.",
+    "description": "ä½¿ç”¨å®‰å“Device ownerç‰¹æƒç®¡ç†ä½ çš„è®¾å¤‡ã€‚Use Android Device owner privilege to manage your device.",
     "stars": 1566,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -2962,7 +3298,7 @@
   },
   {
     "name": "adb-enhanced",
-    "description": "🔪Swiss-army knife for Android testing and development 🔪 ⛺",
+    "description": "ðŸ”ªSwiss-army knife for Android testing and development ðŸ”ª â›º",
     "stars": 1409,
     "language": "Python",
     "category": "Android & Mobile Modding",
@@ -3010,7 +3346,7 @@
   },
   {
     "name": "MiuiHome",
-    "description": "[Xposed] Hook For Miui Launcher / 针对 Miui 桌面的自定义扩展",
+    "description": "[Xposed] Hook For Miui Launcher / é’ˆå¯¹ Miui æ¡Œé¢çš„è‡ªå®šä¹‰æ‰©å±•",
     "stars": 30,
     "language": "Kotlin",
     "category": "Windows & Productivity",
@@ -3026,7 +3362,7 @@
   },
   {
     "name": "WooBoxForMIUI",
-    "description": "一个基于 MIUI13+(Android 12+) 适配的自定义工具 // A system extension Xposed module based on MIUI13+ (Android12+)",
+    "description": "ä¸€ä¸ªåŸºäºŽ MIUI13+(Android 12+) é€‚é…çš„è‡ªå®šä¹‰å·¥å…· // A system extension Xposed module based on MIUI13+ (Android12+)",
     "stars": 484,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -3050,7 +3386,7 @@
   },
   {
     "name": "MiCTS",
-    "description": "Trigger Circle to Search on any Android 9–16 device",
+    "description": "Trigger Circle to Search on any Android 9â€“16 device",
     "stars": 1746,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -3074,7 +3410,7 @@
   },
   {
     "name": "wtfpython",
-    "description": "What the f*ck Python? 😱",
+    "description": "What the f*ck Python? ðŸ˜±",
     "stars": 37172,
     "language": "Python",
     "category": "Development & Programming",
@@ -3082,7 +3418,7 @@
   },
   {
     "name": "prompts.chat",
-    "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source â€” self-host for your organization with complete privacy.",
     "stars": 180333,
     "language": "MDX",
     "category": "Android & Mobile Modding",
@@ -3218,7 +3554,7 @@
   },
   {
     "name": "PodAura",
-    "description": "All-in-on podcast app for RSS, media dl & play. MVI arch, Material You style. ⭐️ Star to support!",
+    "description": "All-in-on podcast app for RSS, media dl & play. MVI arch, Material You style. â­ï¸ Star to support!",
     "stars": 1286,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -3338,7 +3674,7 @@
   },
   {
     "name": "ImageToolbox",
-    "description": "🖼️ Image Toolbox is a powerful app for advanced image manipulation. It offers dozens of features, from basic tools like crop and draw to filters, OCR, and a wide range of image processing options",
+    "description": "ðŸ–¼ï¸ Image Toolbox is a powerful app for advanced image manipulation. It offers dozens of features, from basic tools like crop and draw to filters, OCR, and a wide range of image processing options",
     "stars": 16137,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -3386,7 +3722,7 @@
   },
   {
     "name": "Rays-Android",
-    "description": "🥰 A tool to record, search and manage stickers / meme on your phone. ⭐️ Star to support our work!",
+    "description": "ðŸ¥° A tool to record, search and manage stickers / meme on your phone. â­ï¸ Star to support our work!",
     "stars": 328,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -3418,7 +3754,7 @@
   },
   {
     "name": "CookHelper",
-    "description": "🍕CookHelper, a Food Social Network App in Jetpack Compose and Hilt based on modern Android tech-stacks, MVVM+ clean architecture and Material You design system.",
+    "description": "ðŸ•CookHelper, a Food Social Network App in Jetpack Compose and Hilt based on modern Android tech-stacks, MVVM+ clean architecture and Material You design system.",
     "stars": 194,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -3426,7 +3762,7 @@
   },
   {
     "name": "Material-You-app-list",
-    "description": "🍦 A well organized & frequently updated collection of apps that support material you design.",
+    "description": "ðŸ¦ A well organized & frequently updated collection of apps that support material you design.",
     "stars": 5352,
     "language": null,
     "category": "Android & Mobile Modding",
@@ -3562,7 +3898,7 @@
   },
   {
     "name": "LSPatch",
-    "description": "A rootless Xposed framework that embeds Vector into an app by patching its APK — no root, no Zygisk.",
+    "description": "A rootless Xposed framework that embeds Vector into an app by patching its APK â€” no root, no Zygisk.",
     "stars": 4580,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -3714,7 +4050,7 @@
   },
   {
     "name": "NavigationSwitcher",
-    "description": "🎚️ Enable 3-button navigation in rhythm games for MIUI / HyperOS",
+    "description": "ðŸŽšï¸ Enable 3-button navigation in rhythm games for MIUI / HyperOS",
     "stars": 7,
     "language": "Kotlin",
     "category": "Other",
@@ -3738,7 +4074,7 @@
   },
   {
     "name": "rebootmenu",
-    "description": "一个Android电源菜单应用。",
+    "description": "ä¸€ä¸ªAndroidç”µæºèœå•åº”ç”¨ã€‚",
     "stars": 134,
     "language": "Kotlin",
     "category": "Android & Mobile Modding",
@@ -3770,7 +4106,7 @@
   },
   {
     "name": "usertour",
-    "description": "Usertour is an open-source user onboarding platform. It allows you to create in-app product tours, checklists, and surveys in minutes—effortlessly and with full control.The open-source alternative to Userflow and Appcues",
+    "description": "Usertour is an open-source user onboarding platform. It allows you to create in-app product tours, checklists, and surveys in minutesâ€”effortlessly and with full control.The open-source alternative to Userflow and Appcues",
     "stars": 2348,
     "language": "TypeScript",
     "category": "Other",
@@ -3818,7 +4154,7 @@
   },
   {
     "name": "wireguard-docs",
-    "description": "📖 Unofficial WireGuard Documentation: Setup, Usage, Configuration, and full example setups for VPNs supporting both servers & roaming clients.",
+    "description": "ðŸ“– Unofficial WireGuard Documentation: Setup, Usage, Configuration, and full example setups for VPNs supporting both servers & roaming clients.",
     "stars": 5066,
     "language": "Shell",
     "category": "Android & Mobile Modding",
@@ -3874,7 +4210,7 @@
   },
   {
     "name": "pilet",
-    "description": "3D files, schematics, and documentation for Pilet—an open-source, modular, and portable mini-computer.",
+    "description": "3D files, schematics, and documentation for Piletâ€”an open-source, modular, and portable mini-computer.",
     "stars": 816,
     "language": "HTML",
     "category": "Other",
@@ -4276,5 +4612,114 @@
         logPerformance();
         initErrorHandling();
     </script>
-</body>
+
+// Unified Navigation Data & Logic
+const UNIFIED_PROJECTS = [
+  { 
+    id: '30_days-', 
+    name: 'STARS.DIRECTORY', 
+    desc: 'Browse 500+ starred repos by category',
+    url: 'https://sampath2417k.github.io/30_days-/',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+  },
+  { 
+    id: 'sarkari-desk', 
+    name: 'Sarkari Desk', 
+    desc: 'Government job finder across India',
+    url: 'https://sampath2417k.github.io/sarkari-desk/',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+  },
+  { 
+    id: 'github-stars', 
+    name: 'GitHub Stars', 
+    desc: 'Visual directory of starred repositories',
+    url: 'https://sampath2417k.github.io/github-stars/',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+  },
+  { 
+    id: 'rom-search', 
+    name: 'ROM Search', 
+    desc: 'Find custom ROMs across XDA, Reddit, Telegram',
+    url: 'https://sampath2417k.github.io/rom-search/',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h-2"/><path d="M9 6h6"/><path d="M7 10h10"/><path d="M7 14h10"/></svg>'
+  },
+  { 
+    id: 'Beryllium-Files', 
+    name: 'Beryllium Files', 
+    desc: 'POCO F1 ROMs, kernels, recoveries',
+    url: 'https://sampath2417k.github.io/Beryllium-Files/',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>'
+  },
+  { 
+    id: 'photo-diary', 
+    name: 'Photo Diary', 
+    desc: 'Personal photo journal',
+    url: 'https://sampath2417k.github.io/photo-diary/',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>'
+  }
+];
+
+// Detect current page
+function getCurrentProjectId() {
+  const path = window.location.pathname;
+  for (const proj of UNIFIED_PROJECTS) {
+    if (path.includes('/' + proj.id + '/')) {
+      return proj.id;
+    }
+  }
+  return null;
+}
+
+// Populate projects dropdown
+function populateProjectsDropdown() {
+  const list = document.getElementById('projectsList');
+  if (!list) return;
+  
+  const currentId = getCurrentProjectId();
+  
+  list.innerHTML = UNIFIED_PROJECTS.map(proj => {
+    const isCurrent = proj.id === currentId;
+    return `
+      <li class="unified-nav-project-item">
+        <a class="unified-nav-project-link ${isCurrent ? 'current' : ''}" 
+           href="${proj.url}" 
+           role="menuitem"
+           ${isCurrent ? 'aria-current="page"' : ''}>
+          <span class="unified-nav-project-icon">${proj.icon}</span>
+          <span class="unified-nav-project-info">
+            <span class="unified-nav-project-name">${proj.name}</span>
+            <span class="unified-nav-project-desc">${proj.desc}</span>
+          </span>
+        </a>
+      </li>
+    `;
+  }).join('');
+}
+
+// Initialize on DOM ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', populateProjectsDropdown);
+} else {
+  populateProjectsDropdown();
+}
+
+// Close dropdown on outside click
+document.addEventListener('click', (e) => {
+  const dropdown = document.getElementById('projectsDropdown');
+  const projectsBtn = document.querySelector('.unified-nav-projects');
+  if (dropdown && projectsBtn && !projectsBtn.contains(e.target)) {
+    // Dropdown closes via CSS :hover/:focus-without
+  }
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const btn = document.querySelector('.unified-nav-projects-btn');
+    if (btn) btn.blur();
+  }
+});
+
+
 </html>
+
