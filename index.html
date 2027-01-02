@@ -375,7 +375,273 @@ body {
 }
 
   >
-</head>
+  <style>
+
+/* Unified Navigation Bar */
+#unified-nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+  background: rgba(11, 11, 10, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(245, 242, 234, 0.15);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#unified-nav-bar * {
+  box-sizing: border-box;
+}
+
+.unified-nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.unified-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5f2ea;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.unified-nav-brand:hover {
+  opacity: 0.8;
+}
+
+.unified-nav-brand svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.unified-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.unified-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: #a8a49a;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+  background: transparent;
+}
+
+.unified-nav-link:hover,
+.unified-nav-link.active {
+  color: #f5f2ea;
+  border-color: rgba(245, 242, 234, 0.25);
+  background: rgba(245, 242, 234, 0.06);
+}
+
+.unified-nav-link .nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.unified-nav-projects {
+  position: relative;
+}
+
+.unified-nav-projects-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 234, 0.2);
+  color: #f5f2ea;
+  background: rgba(245, 242, 234, 0.08);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.unified-nav-projects-btn:hover {
+  background: rgba(245, 242, 234, 0.15);
+  border-color: rgba(245, 242, 234, 0.35);
+}
+
+.unified-nav-projects-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 280px;
+  background: #1a1917;
+  border: 1px solid rgba(245, 242, 234, 0.15);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 0.2s ease;
+  z-index: 10001;
+}
+
+.unified-nav-projects:hover .unified-nav-projects-dropdown,
+.unified-nav-projects:focus-within .unified-nav-projects-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.unified-nav-project-header {
+  padding: 8px 12px 12px;
+  border-bottom: 1px solid rgba(245, 242, 234, 0.1);
+  margin: -12px -12px 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #a8a49a;
+}
+
+.unified-nav-project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.unified-nav-project-item {
+  margin: 0;
+}
+
+.unified-nav-project-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #e7e1d5;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.unified-nav-project-link:hover {
+  background: rgba(245, 242, 234, 0.08);
+  color: #f5f2ea;
+}
+
+.unified-nav-project-link.current {
+  background: rgba(240, 79, 45, 0.15);
+  color: #f04f2d;
+}
+
+.unified-nav-project-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.unified-nav-project-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.unified-nav-project-name {
+  display: block;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unified-nav-project-desc {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #a8a49a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unified-nav-divider {
+  height: 1px;
+  background: rgba(245, 242, 234, 0.1);
+  margin: 8px 0;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .unified-nav-inner {
+    height: auto;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+  
+  .unified-nav-brand span {
+    display: none;
+  }
+  
+  .unified-nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(245, 242, 234, 0.1);
+  }
+  
+  .unified-nav-link span {
+    display: none;
+  }
+  
+  .unified-nav-link {
+    padding: 8px 10px;
+  }
+  
+  .unified-nav-projects-dropdown {
+    right: 0;
+    left: auto;
+    min-width: 260px;
+  }
+}
+
+/* Ensure page content isn't hidden behind fixed nav */
+body {
+  padding-top: 56px;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 100px;
+  }
+}
+
+  </style>
+
 
   <div id="unified-nav-bar" role="navigation" aria-label="Site navigation">
   <div class="unified-nav-inner">
@@ -4722,4 +4988,5 @@ document.addEventListener('keydown', (e) => {
 
 
 </html>
+
 
